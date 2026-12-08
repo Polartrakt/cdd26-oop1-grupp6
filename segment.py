@@ -27,4 +27,10 @@ class ContractEnding(Segment):
     def matches(self, customer):
         return customer.months_left_on_contract <= 2
 
+class CapHitter(Segment):
+    def __init__(self):
+        super().__init__("Slår i taket", "Använder minst 80 % av datamängd")
+
+    def matches(self, customer):
+        return customer.data_used_gb * 10 >= customer.data_limit_gb * 8
 
