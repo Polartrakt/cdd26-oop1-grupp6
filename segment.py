@@ -1,3 +1,5 @@
+from customer import Customer
+
 class Segment:
     """ Basklassen för kundsegment """
     def __init__(self, name, description):
@@ -33,7 +35,7 @@ class LightUser(Segment):
 class OtherSubscriber(Segment):
     """Segment med alla kunder som inte matchar något annat"""
     def __init__(self):
-        super().__init__("Övriga kunder", "Alla som innte passar in i något annat segment")
+        super().__init__("Övriga kunder", "Alla som inte passar in i något annat segment")
     def matches(self, customer):
         return True
 
@@ -50,4 +52,4 @@ if __name__ == "__main__":
             break
 
 
-    
+
