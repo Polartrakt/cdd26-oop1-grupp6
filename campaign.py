@@ -17,8 +17,7 @@ class Campaign:
     def assign_all(self):
         assignments = {segment: [] for segment in self.segments}
 
-        for customer_data in self.customers:
-            customer = Customer(*customer_data)
+        for customer in self.customers:
             for segment in self.segments:
                 if segment.matches(customer):
                     assignments[segment].append(customer)
@@ -43,12 +42,16 @@ class Campaign:
 
 if __name__ == "__main__":
     segments = [ContractEnding(), CapHitter(), LightUser(), OtherSubscriber()]
-    customers = [ 
+    kunder = [ 
     ("T042", "Sara Lind", "Malmö", 10.0, 9.0, 2),
     ("T043", "Tobias Forge", "Stockholm", 12.0, 8.0, 12),
     ("T044", "Marcus Lind", "Uppsala", 30.0, 3.0, 7),
     ("T045", "Frida Öberg", "Kiruna", 8.0, 7.0, 9)
     ]
+
+    customers = []
+    for kund in kunder:
+        customers.append(Customer(**kund))
 
     campaign = Campaign(segments, customers)
     assignments = campaign.assign_all()
