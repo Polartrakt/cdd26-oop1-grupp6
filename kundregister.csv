@@ -2,7 +2,7 @@ customer_id,name,city,data_limit_gb,data_used_gb,months_left_on_contract
 T001,Nora Lindqvist,Göteborg,10,9.8,14
 T002,Erik Andersson,Stockholm,5,4.7,0
 T003,Emma Johansson,Malmö,10,0.0,21
-T004,Oscar Karlsson,Göteborg,100,74.6,24
+,Oscar Karlsson,Göteborg,100,74.6,24
 T005,Alice Nilsson,Göteborg,5,1.4,16
 T006,Lucas Eriksson,Stockholm,100,71.0,22
 T007,Julia Larsson,Linköping,100,29.1,18
@@ -11,7 +11,7 @@ T009,Ella Persson,Örebro,50,18.1,6
 T010,Oliver Svensson,Göteborg,20,2.7,3
 T011,Maja Gustafsson,Örebro,20,15.3,1
 T012,Noah Pettersson,Göteborg,50,60.8,12
-T013,Wilma Jonsson,Västerås,5,5.2,19
+T013,Wilma Jonsson,Västerås,5,-5.2,19
 T014,Adam Jansson,Uppsala,20,17.7,1
 T015,Alma Hansson,Västerås,10,12.3,7
 T016,Hugo Bengtsson,Linköping,5,1.8,20
@@ -33,7 +33,7 @@ T031,Sara Berglund,Västerås,5,4.8,10
 T032,Filip Nordin,Västerås,5,2.8,14
 T033,Linnea Ekström,Västerås,5,6.1,24
 T034,Simon Lundin,Göteborg,10,10.9,9
-T035,Hanna Nyström,Uppsala,100,20.8,24
+T035,Hanna Nyström,Uppsala,0,20.8,24
 T036,David Holmberg,Stockholm,10,7.6,15
 T037,Amanda Söderberg,Göteborg,5,5.8,9
 T038,Alexander Wallin,Stockholm,10,3.2,18
