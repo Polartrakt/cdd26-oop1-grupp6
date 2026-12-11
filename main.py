@@ -14,6 +14,6 @@ campaign = Campaign(customers)
 assignments = campaign.assign_all()
 
 for segment, matched_customers in assignments.items():
-    print(f"Valt segment: {segment}")
+    print(f"Valt segment: {segment} Antal kunder: {len(matched_customers)}")
     for customer in matched_customers:
         print(f"{customer}")
