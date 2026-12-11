@@ -46,9 +46,15 @@ class Customer:
 
     @data_limit_gb.setter
     def data_limit_gb(self, value):
+        try:
+            value = float(value)
+        except (ValueError, TypeError):
+            raise ValueError("Datagräns måste vara ett giltigt tal.")
+
+        if value <= 0:
+            raise ValueError("Datagräns får inte vara noll eller negativ.")
+        
         self._data_limit_gb = float(value)
-        if self._data_limit_gb < 0:
-            raise ValueError("Datagräns får inte vara negativ.")
 
     @property
     def data_used_gb(self):
@@ -56,9 +62,15 @@ class Customer:
 
     @data_used_gb.setter
     def data_used_gb(self, value):
-        self._data_used_gb = float(value)
-        if self._data_used_gb < 0:
+        try:
+            value = float(value)
+        except (ValueError, TypeError):
+            raise ValueError("Använd data måste vara ett giltigt tal.")
+
+        if value < 0:
             raise ValueError("Använd data får inte vara negativ.")
+        
+        self._data_used_gb = float(value)
 
     @property
     def months_left_on_contract(self):
@@ -66,9 +78,15 @@ class Customer:
 
     @months_left_on_contract.setter
     def months_left_on_contract(self, value):
-        self._months_left_on_contract = int(value)
-        if self._months_left_on_contract < 0:
+        try:
+            value = int(value)
+        except (ValueError, TypeError):
+            raise ValueError("Månader kvar på avtal måste vara ett giltigt tal.")
+        
+        if value < 0:
             raise ValueError("Månader kvar på avtal får inte vara negativa.")
+        
+        self._months_left_on_contract = int(value)
 
     def __str__(self):
         return f"Kund: {self.customer_id}, {self.name}, {self.data_used_gb} GB av {self.data_limit_gb} GB, {self.months_left_on_contract} mån kvar."
