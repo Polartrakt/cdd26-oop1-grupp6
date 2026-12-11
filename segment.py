@@ -9,6 +9,9 @@ class Segment:
     def __str__(self):
         return f"{self.name}, {self.description}"
 
+    def data_used(self, customer):
+        return customer.data_used_gb * 10
+
 
 class ContractEnding(Segment):
     """Segment för kunder vars avtal går ut inom två månader"""
@@ -23,14 +26,14 @@ class CapHitter(Segment):
         super().__init__("Slår i taket", "Använder minst 80 % av datamängd")
 
     def matches(self, customer):
-        return customer.data_used_gb * 10 >= customer.data_limit_gb * 8
+        return self.data_used(customer) >= customer.data_limit_gb * 8
 
 class LightUser(Segment):
     """Segment för kunder som använt högst 20% av sin datamängd"""
     def __init__(self):
         super().__init__("Lättanvändare", "Använder högst 20 % av datamängd") 
     def matches(self, customer):
-        return customer.data_used_gb * 10 <= customer.data_limit_gb * 2
+        return self.data_used(customer) <= customer.data_limit_gb * 2
 
 class OtherSubscriber(Segment):
     """Segment med alla kunder som inte matchar något annat"""
@@ -41,7 +44,7 @@ class OtherSubscriber(Segment):
 
 
 if __name__ == "__main__":
-    sara = Customer("T042", "Sara Lind", "Malmö", 10.0, 9.0, 2)
+    sara = Customer("T042", "Sara Lind", "Malmö", 10.0, 9.0, 3)
     print(sara)
 
     segments = [ContractEnding(), CapHitter(), LightUser(), OtherSubscriber()]

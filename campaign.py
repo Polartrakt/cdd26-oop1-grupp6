@@ -4,9 +4,14 @@ from customer import Customer
 from segment import ContractEnding, CapHitter, LightUser, OtherSubscriber
 
 class Campaign:
-    def __init__(self, segments, customers):
-        self.segments = segments
+    def __init__(self, customers):
         self.customers = customers
+        self.segments = [
+            ContractEnding(),
+            CapHitter(),
+            LightUser(),
+            OtherSubscriber(),
+        ]
 
 
     def assign_all(self):
