@@ -52,8 +52,7 @@ class Customer:
             raise ValueError("Datagräns måste vara ett giltigt tal.")
 
         if value <= 0:
-            raise ValueError("Datagräns får inte vara noll eller negativ.")
-        
+            raise ValueError("Datagräns får inte vara noll eller negativ.")        
         self._data_limit_gb = float(value)
 
     @property
@@ -90,6 +89,7 @@ class Customer:
 
     def __str__(self):
         return f"Kund: {self.customer_id}, {self.name}, {self.data_used_gb} GB av {self.data_limit_gb} GB, {self.months_left_on_contract} mån kvar."
+
 
 
 if __name__ == "__main__":

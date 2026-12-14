@@ -1,7 +1,6 @@
-from unittest import result
-
 from customer import Customer
 from segment import ContractEnding, CapHitter, LightUser, OtherSubscriber
+
 
 class Campaign:
     def __init__(self, customers):
@@ -13,7 +12,6 @@ class Campaign:
             OtherSubscriber(),
         ]
 
-
     def assign_all(self):
         assignments = {segment: [] for segment in self.segments}
 
@@ -22,23 +20,9 @@ class Campaign:
                 if segment.matches(customer):
                     assignments[segment].append(customer)
                     break  #Stoppar kunden från att testas mot fler segment
-
         return assignments
 
-    #def assign_all(self):
-       #for segment in self.segments:
-           # matched_customers = []
-           # for customer_data in self.customers:
-               # customer = Customer(*customer_data)
-                #if segment.matches(customer):
-                    #matched_customers.append(customer)
-           # assignments[segment] = matched_customers
-        #return assignments
 
-
-
-
-    # segments = [ContractEnding(), CapHitter(), LightUser(), OtherSubscriber()]
 
 if __name__ == "__main__":
     segments = [ContractEnding(), CapHitter(), LightUser(), OtherSubscriber()]

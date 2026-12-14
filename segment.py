@@ -17,8 +17,10 @@ class ContractEnding(Segment):
     """Segment för kunder vars avtal går ut inom två månader"""
     def __init__(self):
         super().__init__("Avtalet går ut","Högst 2 månader kvar på avtalet")
+
     def matches(self, customer):
         return customer.months_left_on_contract <= 2
+
 
 class CapHitter(Segment):
     """Segment för kunder som använt minst 80% av datamängd"""
@@ -28,19 +30,24 @@ class CapHitter(Segment):
     def matches(self, customer):
         return self.data_used(customer) >= customer.data_limit_gb * 8
 
+
 class LightUser(Segment):
     """Segment för kunder som använt högst 20% av sin datamängd"""
     def __init__(self):
         super().__init__("Lättanvändare", "Använder högst 20 % av datamängd") 
+
     def matches(self, customer):
         return self.data_used(customer) <= customer.data_limit_gb * 2
+
 
 class OtherSubscriber(Segment):
     """Segment med alla kunder som inte matchar något annat"""
     def __init__(self):
         super().__init__("Övriga kunder", "Alla som inte passar in i något annat segment")
+
     def matches(self, customer):
         return True
+
 
 
 if __name__ == "__main__":
