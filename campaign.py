@@ -19,7 +19,7 @@ class Campaign:
             for segment in self.segments:
                 if segment.matches(customer):
                     assignments[segment].append(customer)
-                    break  #Stoppar kunden från att testas mot fler segment
+                    break
         return assignments
 
 
