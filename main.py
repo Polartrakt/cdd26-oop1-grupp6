@@ -2,9 +2,12 @@ from campaign import Campaign
 from customer import Customer
 from segment import ContractEnding, CapHitter, LightUser, OtherSubscriber
 import csv
-    
-with open("kundregister.csv", encoding="utf-8") as fil:
-    kunder = list(csv.DictReader(fil))
+try:
+    with open("kundregister.csv", encoding="utf-8", newline="") as fil:
+        kunder = list(csv.DictReader(fil))
+except FileNotFoundError:
+    print("Filen kundregister.csv hittades inte.")
+    kunder = []
 
 customers = []
 for kund in kunder:
