@@ -43,17 +43,17 @@ class Campaign:
 if __name__ == "__main__":
     segments = [ContractEnding(), CapHitter(), LightUser(), OtherSubscriber()]
     kunder = [ 
-    ("T042", "Sara Lind", "Malmö", 10.0, 9.0, 2),
-    ("T043", "Tobias Forge", "Stockholm", 12.0, 8.0, 12),
-    ("T044", "Marcus Lind", "Uppsala", 30.0, 3.0, 7),
-    ("T045", "Frida Öberg", "Kiruna", 8.0, 7.0, 9)
+    {"customer_id": "T042", "name": "Sara Lind", "city": "Malmö", "data_limit_gb": 10.0, "data_used_gb": 9.0, "months_left_on_contract": 2},
+    {"customer_id": "T043", "name": "Tobias Forge", "city": "Stockholm", "data_limit_gb": 12.0, "data_used_gb": 8.0, "months_left_on_contract": 12},
+    {"customer_id": "T044", "name": "Marcus Lind", "city": "Uppsala", "data_limit_gb": 30.0, "data_used_gb": 3.0, "months_left_on_contract": 7},
+    {"customer_id": "T045", "name": "Frida Öberg", "city": "Kiruna", "data_limit_gb": 8.0, "data_used_gb": 7.0, "months_left_on_contract": 9}
     ]
 
     customers = []
     for kund in kunder:
         customers.append(Customer(**kund))
 
-    campaign = Campaign(segments, customers)
+    campaign = Campaign(customers)
     assignments = campaign.assign_all()
 
     for segment, matched_customers in assignments.items():
