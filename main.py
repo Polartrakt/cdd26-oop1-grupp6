@@ -29,4 +29,27 @@ for segment, matched_customers in assignments.items():
         print(f"\nSegment: Avtalet går ut")
         for customer in matched_customers:
             print(f"{customer}")
-    
+
+with open("Förlängning.csv", "w", encoding="utf-8", newline="") as file:
+    writer = csv.writer(file)
+    writer.writerow(["customer_id", "name", "city", "data_limit_gb", "data_used_gb", "months_left_on_contract"])
+    writer.writerows([[customer.customer_id, customer.name, customer.city, customer.data_limit_gb, customer.data_used_gb, customer.months_left_on_contract] 
+        for segment, matched_customers in assignments.items() 
+        if segment.name == "Avtalet går ut" 
+        for customer in matched_customers])
+
+with open("Större_abonnemang.csv", "w", encoding="utf-8", newline="") as file:
+    writer = csv.writer(file)
+    writer.writerow(["customer_id", "name", "city", "data_limit_gb", "data_used_gb", "months_left_on_contract"])
+    writer.writerows([[customer.customer_id, customer.name, customer.city, customer.data_limit_gb, customer.data_used_gb, customer.months_left_on_contract] 
+        for segment, matched_customers in assignments.items() 
+        if segment.name == "Slår i taket" 
+        for customer in matched_customers])
+
+with open("Billigare_abonnemang.csv", "w", encoding="utf-8", newline="") as file:
+    writer = csv.writer(file)
+    writer.writerow(["customer_id", "name", "city", "data_limit_gb", "data_used_gb", "months_left_on_contract"])
+    writer.writerows([[customer.customer_id, customer.name, customer.city, customer.data_limit_gb, customer.data_used_gb, customer.months_left_on_contract] 
+        for segment, matched_customers in assignments.items() 
+        if segment.name == "Lättanvändare" 
+        for customer in matched_customers])
