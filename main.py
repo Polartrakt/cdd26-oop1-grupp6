@@ -8,7 +8,10 @@ with open("kundregister.csv", encoding="utf-8") as fil:
 
 customers = []
 for kund in kunder:
-    customers.append(Customer(**kund))
+    try:
+        customers.append(Customer(**kund))
+    except ValueError as e:
+        print(f"Fel för kund {kund.get('customer_id')}: {e}")
 
 campaign = Campaign(customers)
 assignments = campaign.assign_all()
