@@ -23,11 +23,43 @@ assignments = campaign.assign_all()
 for segment, matched_customers in assignments.items():
     print(f"\nSegment: {segment} \nAntal kunder: {len(matched_customers)}")
 
-for segment, matched_customers in assignments.items():
-    if segment.name == "Avtalet går ut":
-        print(f"\nSegment: Avtalet går ut")
-        for customer in matched_customers:
-            print(f"{customer}")
+# for segment, matched_customers in assignments.items():
+#     if segment.name == "Avtalet går ut":
+#         print(f"\nSegment: Avtalet går ut")
+#         for customer in matched_customers:
+#             print(f"{customer}")
+while True:
+    val = input(f"Välj ett segment att visa: \n1: Avtalet går ut\n2: Slår i taket\n3: Lättanvändare\n4: Övriga\n5: Avsluta och skriv ut kampanjlista")
+    if val == "1":
+        for segment, matched_customers in assignments.items():
+            if segment.name == "Avtalet går ut":
+                print(f"\nSegment: Avtalet går ut")
+                for customer in matched_customers:
+                    print(f"{customer}")
+    elif val == "2":
+        for segment, matched_customers in assignments.items():
+            if segment.name == "Slår i taket":
+                print(f"\nSegment: Slår i taket")
+                for customer in matched_customers:
+                    print(f"{customer}")
+    elif val == "3":
+        for segment, matched_customers in assignments.items():
+            if segment.name == "Lättanvändare":
+                print(f"\nSegment: Lättanvändare")
+                for customer in matched_customers:
+                    print(f"{customer}")
+    elif val == "4":
+        for segment, matched_customers in assignments.items():
+            if segment.name == "Övriga":
+                print(f"\nSegment: Övriga")
+                for customer in matched_customers:
+                    print(f"{customer}")
+    elif val == "5":
+        break
+    else:
+        print(f"Vänligen välj ett korrektalternativ")
+            
+        
 
 with open("Förlängning.csv", "w", encoding="utf-8", newline="") as file:
     writer = csv.writer(file)
